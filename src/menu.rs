@@ -776,7 +776,13 @@ unsafe extern "system" fn menu_wndproc(
 
 /// Menu position: above the icon when it fits, otherwise below, clamped to
 /// the monitor work area so multi-monitor setups never clip it.
-fn menu_position(anchor: RECT, work: RECT, width: i32, height: i32, gap: i32) -> (i32, i32) {
+pub(crate) fn menu_position(
+    anchor: RECT,
+    work: RECT,
+    width: i32,
+    height: i32,
+    gap: i32,
+) -> (i32, i32) {
     let max_x = (work.right - width).max(work.left);
     let x = (anchor.right - width).clamp(work.left, max_x);
     // A few pixels of daylight between the tray icons and the menu, the way
@@ -785,7 +791,7 @@ fn menu_position(anchor: RECT, work: RECT, width: i32, height: i32, gap: i32) ->
     let below = anchor.bottom + gap;
     let max_y = (work.bottom - height).max(work.top);
     let y = if above >= work.top {
-        above
+        above.min(max_y)
     } else if below + height <= work.bottom {
         below
     } else {

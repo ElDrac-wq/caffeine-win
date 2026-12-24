@@ -4,6 +4,13 @@ All notable changes to Caffeine for Windows are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com); versions match the
 `version` field in `Cargo.toml` (SemVer) and the `v*` tags on GitHub.
 
+## [0.2.6] - 2026-12-24
+
+### Fixed
+
+- The tray menu no longer opens behind the taskbar or off-screen when display scaling
+  is above 100% (for example 150%) and the exe was built without its manifest.
+
 ## [0.2.5] - 2026-11-17
 
 ### Added

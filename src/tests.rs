@@ -193,3 +193,33 @@ fn test_new_pick_clears_expiry_marker() {
     assert_eq!(state.wake_restore_mode(), None);
     assert_eq!(state.last_timed, Some(TimerDuration::Hours(2)));
 }
+
+#[test]
+fn test_menu_position_stays_inside_work_area() {
+    use windows_sys::Win32::Foundation::RECT;
+    let rect = |left, top, right, bottom| RECT {
+        left,
+        top,
+        right,
+        bottom,
+    };
+    let work = rect(0, 0, 2560, 1528);
+    // Bottom taskbar: the menu floats above the icon.
+    let icon = rect(2061, 1528, 2109, 1600);
+    assert_eq!(
+        crate::menu::menu_position(icon, work, 525, 600, 6),
+        (1584, 922)
+    );
+    // Anchor below the work area: pulled up instead of hiding off-screen.
+    let stray = rect(2061, 2290, 2109, 2400);
+    assert_eq!(
+        crate::menu::menu_position(stray, work, 525, 600, 6),
+        (1584, 928)
+    );
+    // Top taskbar: no room above, so the menu opens below the icon.
+    let top_icon = rect(2061, 0, 2109, 72);
+    assert_eq!(
+        crate::menu::menu_position(top_icon, rect(0, 72, 2560, 1600), 525, 600, 6),
+        (1584, 78)
+    );
+}
