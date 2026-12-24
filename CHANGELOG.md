@@ -4,6 +4,15 @@ All notable changes to Caffeine for Windows are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com); versions match the
 `version` field in `Cargo.toml` (SemVer) and the `v*` tags on GitHub.
 
+## [Unreleased]
+
+### Fixed
+
+- The installer no longer fails with "Error 123" when "Start Caffeine for Windows with
+  Windows" is ticked.
+- Turning off "Start with Windows" in the tray menu now also works when the installer
+  turned it on.
+
 ## [0.2.6] - 2026-12-24
 
 ### Fixed

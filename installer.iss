@@ -52,14 +52,17 @@ Source: "README.md"; DestDir: "{app}"; Flags: ignoreversion
 [Icons]
 ; {group} is the folder chosen on the Select Start Menu Folder page; it is
 ; pre-filled from DefaultGroupName.
-Name: "{autostartmenu}\Programs\{group}.lnk"; Filename: "{app}\{#MyAppExecutable}"; WorkingDir: "{autopf}"; IconFilename: "{app}\{#MyAppExecutable}"; Tasks: autostart
+Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExecutable}"; WorkingDir: "{autopf}"; IconFilename: "{app}\{#MyAppExecutable}"; Tasks: autostart
 Name: "{autodesktop}\{#MyAppName}.lnk"; Filename: "{app}\{#MyAppExecutable}"; WorkingDir: "{autopf}"; IconFilename: "{app}\{#MyAppExecutable}"
 
 [Run]
 Filename: "{app}\{#MyAppExecutable}"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent; Check: not WizardIsTaskSelected('autostart')
 
 [Registry]
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "{#MyAppName}"; ValueData: "{app}\{#MyAppExecutable}"; Flags: uninsdeletevalue; Tasks: autostart
+; Same value name as APP_NAME in src/autostart.rs, so the tray menu can turn it off.
+; The first entry removes the separate value written by installers up to 0.2.6.
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "{#MyAppName}"; Flags: deletevalue
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "CaffeineWin"; ValueData: """{app}\{#MyAppExecutable}"""; Flags: uninsdeletevalue; Tasks: autostart
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\*"
