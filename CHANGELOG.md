@@ -4,7 +4,7 @@ All notable changes to Caffeine for Windows are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com); versions match the
 `version` field in `Cargo.toml` (SemVer) and the `v*` tags on GitHub.
 
-## [Unreleased]
+## [0.2.7] - 2026-12-24
 
 ### Fixed
 
