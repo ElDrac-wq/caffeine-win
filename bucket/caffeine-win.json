@@ -1,17 +1,17 @@
 {
-    "version": "0.2.6",
+    "version": "0.2.7",
     "description": "Tiny tray utility that keeps your PC awake with 5-60 minute timers and auto-reset on activity.",
     "homepage": "https://github.com/abdul-karim-mia/caffeine-win",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ElDrac-wq/caffeine-win/releases/download/v0.2.6/caffeine-win-windows-x64.zip",
-            "hash": "8206DD9A72E0F4E0D84A9E1843E270DAD93272299045244C6710CDE13702B8EC",
+            "url": "https://github.com/ElDrac-wq/caffeine-win/releases/download/v0.2.7/caffeine-win-windows-x64.zip",
+            "hash": "8A7EEC72C9D7D0DD430D24A8DB15A8D176E53FB6E2336A4802D5145363551EC7",
             "bin": "caffeine-win.exe"
         },
         "arm64": {
-            "url": "https://github.com/ElDrac-wq/caffeine-win/releases/download/v0.2.6/caffeine-win-windows-arm64.zip",
-            "hash": "D416A16C736EE9ED7576AD9AF62A9A5F47885C92F7CE22A1D52EF97375105B6B",
+            "url": "https://github.com/ElDrac-wq/caffeine-win/releases/download/v0.2.7/caffeine-win-windows-arm64.zip",
+            "hash": "1ADA7BB6C32E48E4C282833A36244B1E30DC6D23B5B09CA7D7B33535A8E58FA7",
             "bin": "caffeine-win-arm64.exe"
         }
     },
